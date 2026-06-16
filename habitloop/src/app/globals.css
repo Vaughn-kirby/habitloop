@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+body {
+  background-color: #F7F4ED;
+  color: #22221F;
+}
+
+/* Signature interaction: a streak square filling in like a kiln catching light */
+@keyframes fill-square {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.square-filling {
+  animation: fill-square 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes flame-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.streak-flame {
+  animation: flame-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square-filling,
+  .streak-flame {
+    animation: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #E8590C;
+  outline-offset: 2px;
+}
